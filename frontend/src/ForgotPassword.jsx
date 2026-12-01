@@ -25,7 +25,7 @@ function ForgotPassword(){
 
     return(
         <div>
-            <h1>Frgot Password</h1>
+            <h1>Forgot Password</h1>
             <p>Enter your email</p>
             <input
               value={email}

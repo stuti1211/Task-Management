@@ -4,6 +4,7 @@ import CreateTask from "./CreateTask";
 import Login from "./Login";
 import Dashboard from "./Dashboard";
 import ForgotPassword from "./ForgotPassword";
+import ResetPassword from "./ResetPassword";
 import axios from "axios";
 
 
@@ -43,6 +44,7 @@ const handleDelete = async(id)=>{
     <Route path="/dashboard" element={<Dashboard  token={token} tasks={tasks} fetchTask={fetchTask} setSelectedtask={setSelectedtask} handleDelete={handleDelete}/>} />
     <Route path="/create-task" element={<CreateTask token={token} fetchTask={fetchTask} selectedtask={selectedtask}/>} />
     <Route path="/forgot-password" element={<ForgotPassword />} />
+    <Route path="/reset-password/:uid/:token" element={<ResetPassword />} />
     </Routes>
   )
 }
