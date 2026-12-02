@@ -9,6 +9,7 @@ const { uid, token } = useParams();
 const navigate = useNavigate();
 const [password, setPassword] = useState("");
 const [newpassword ,setNewpassword] = useState("");
+const [showPassword ,setShowPassword] = useState("");
 const [message, setMessage] = useState("");
 console.log(password);
 
@@ -47,17 +48,19 @@ return(
   <div>
     <h1>Reset password</h1>
     <input
-      type="password"
+      type={showPassword ? "text": "password"}
       placeholder=" New password"
       value={password}
       onChange={(e)=>setPassword(e.target.value)}
     />
+    <button onClick={()=>setShowPassword(!showPassword)}>{showPassword ? "hide" :"show"}</button>
     <input
-      type="password"
+      type={showPassword ? "text": "password"}
       placeholder=" Comfirm Password"
       value={newpassword}
       onChange={(e)=>setNewpassword(e.target.value)}
     />
+    <button onClick={()=>setShowPassword(!showPassword)}>{showPassword ? "hide" :"show"}</button>
     <button onClick={handleResetPassword}>Reset Password</button>
     <Link to="/login">Back to Login</Link>
     <p>{message}</p>

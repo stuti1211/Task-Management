@@ -1,14 +1,15 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import ForgotPassword from "./ForgotPassword";
+//import ForgotPassword from "./ForgotPassword";
 import axios from "axios";
 
 
 function Login ({setToken}){
 const navigate = useNavigate();
-const [username ,setUsername] = useState("");
+const [username,setUsername] = useState("");
 const [password,setPassword]= useState("");
+const [showPassword, setShowPassword] = useState(false);
 
 
 const handleLogin = async()=>{
@@ -22,7 +23,7 @@ const handleLogin = async()=>{
   localStorage.setItem("access",token);
   localStorage.setItem("refresh",response.data.refresh);
   //console.log(response.data);
- //  await fetchTask(token);
+  //await fetchTask(token);
    navigate("/dashboard");
    
 };
@@ -40,20 +41,16 @@ return(
        />
        <p>Password</p>
         <input
-        type="password"
+        type={showPassword ? "text":"password"}
         placeholder="password"
         value={password}
         onChange={(e)=>setPassword(e.target.value)}
        />
+       <button onClick ={()=>setShowPassword(!showPassword)}>{showPassword ? "Hide":"Show"}</button>
        <button onClick={handleLogin}>Login</button>
        <Link to="/forgot-password">Forgot Password?</Link>    
       </div>
 );
-
-
-
-
-
 }
 
 export default Login ;
